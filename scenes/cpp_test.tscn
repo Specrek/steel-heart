@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://dkcpaeo1q83ed"]
-
-[node name="CppTest" type="Node" unique_id=1973622461]
-
-[node name="TestNode" type="TestNode" parent="." unique_id=878867356]
