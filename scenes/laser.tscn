@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://3fyo2vucwf0p"]
+
+[ext_resource type="Script" uid="uid://d2c1vl4ckf0j5" path="res://scripts/laser_area.gd" id="2_a7dhc"]
+[ext_resource type="Texture2D" uid="uid://dxcmqdtqee300" path="res://art/enemy sprite/LaserActive.png" id="3_412cd"]
+[ext_resource type="Texture2D" uid="uid://c5lvwb4cnrgab" path="res://art/enemy sprite/LaserDeact.png" id="4_q8rul"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5no5p"]
+size = Vector2(93, 5.75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_788yo"]
+atlas = ExtResource("3_412cd")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dakmh"]
+atlas = ExtResource("3_412cd")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjiwp"]
+atlas = ExtResource("3_412cd")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuany"]
+atlas = ExtResource("3_412cd")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id182"]
+atlas = ExtResource("3_412cd")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4m2n"]
+atlas = ExtResource("3_412cd")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j5fe"]
+atlas = ExtResource("4_q8rul")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dk18q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_788yo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dakmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjiwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iuany")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id182")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4m2n")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j5fe")
+}],
+"loop": 1,
+"name": &"inactive",
+"speed": 5.0
+}]
+
+[node name="Laser" type="Laser" unique_id=1570335573]
+
+[node name="LaserArea" type="Area2D" parent="." unique_id=610383312]
+script = ExtResource("2_a7dhc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LaserArea" unique_id=890546867]
+position = Vector2(-1.5, -0.12500012)
+shape = SubResource("RectangleShape2D_5no5p")
+
+[node name="LaserSprite" type="AnimatedSprite2D" parent="LaserArea" unique_id=545806335]
+scale = Vector2(1.5625, 1)
+sprite_frames = SubResource("SpriteFrames_dk18q")
+animation = &"active"
+frame = 4
+frame_progress = 0.20945631

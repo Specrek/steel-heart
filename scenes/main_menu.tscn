@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://gjgdfoe8oboc"]
+
+[ext_resource type="Script" uid="uid://b1b3vl0jldaj6" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="AudioStream" uid="uid://thln5le4b5ur" path="res://audio/Back_sounds/MenuSound.ogg" id="2_ekxnf"]
+
+[node name="MainMenu" type="Control" unique_id=618524078]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_l6cm7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=671866673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.002724772, 0.09979931, 0.1940769, 0.8117647)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1478718356]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -50.5
+offset_right = 75.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=864832508]
+layout_mode = 2
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=479808214]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=518707834]
+layout_mode = 2
+text = "Quit"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=289314699]
+stream = ExtResource("2_ekxnf")
+volume_db = -38.714
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

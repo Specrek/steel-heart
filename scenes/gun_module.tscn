@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dsef2eaxjhf1j"]
+
+[ext_resource type="Texture2D" uid="uid://duvwy8qx8o8n8" path="res://art/modules/gun_module.png" id="2_exg1h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exg1h"]
+size = Vector2(12, 12)
+
+[node name="GunModule" type="ModulePickup" unique_id=677232966]
+module_type = "gun"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1523655659]
+shape = SubResource("RectangleShape2D_exg1h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1305556499]
+scale = Vector2(0.37499997, 0.37499997)
+texture = ExtResource("2_exg1h")

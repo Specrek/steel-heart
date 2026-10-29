@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://b0xyqtkis2re8"]
+
+[ext_resource type="PackedScene" uid="uid://dy4ckcys0q7m4" path="res://scenes/battery_c++.tscn" id="2_a5d4y"]
+[ext_resource type="Texture2D" uid="uid://6rjw3de87bo4" path="res://art/modules/Glass_for_box.png" id="3_ni3yj"]
+[ext_resource type="Texture2D" uid="uid://bx42tdkjgwf1j" path="res://art/backgrounds/Table_phone.png" id="4_a5d4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a5d4y"]
+size = Vector2(37, 35)
+
+[node name="GlassBox" type="GlassBox" unique_id=871737930]
+
+[node name="Battery" parent="." unique_id=1998725833 instance=ExtResource("2_a5d4y")]
+pickup_type = "box_core"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1154717114]
+scale = Vector2(1.1562499, 1.0937499)
+texture = ExtResource("3_ni3yj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2116679530]
+shape = SubResource("RectangleShape2D_a5d4y")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1992777160]
+offset_left = 22.0
+offset_top = -59.0
+offset_right = 62.0
+offset_bottom = -19.0
+texture = ExtResource("4_a5d4y")
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="HintLabel" type="Label" parent="NinePatchRect" unique_id=778896279]
+layout_mode = 0
+offset_left = -10.0
+offset_top = 2.0
+offset_right = 50.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 22
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

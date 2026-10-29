@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://dbncwq584pqok"]
+
+[node name="GameManager" type="SteelHeartGameManager" unique_id=1543739908]

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d8njsr2try61"]
+
+[ext_resource type="Texture2D" uid="uid://ctb47gntpcs4y" path="res://art/modules/flight_module.png" id="2_ldair"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ldair"]
+size = Vector2(12, 12)
+
+[node name="FlightModule" type="ModulePickup" unique_id=1193511519]
+module_type = "flight"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1516476616]
+shape = SubResource("RectangleShape2D_ldair")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1854783697]
+scale = Vector2(0.37499997, 0.37499997)
+texture = ExtResource("2_ldair")

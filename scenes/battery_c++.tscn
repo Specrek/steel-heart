@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dy4ckcys0q7m4"]
+
+[ext_resource type="Texture2D" uid="uid://c0toov4kgioro" path="res://art/modules/Broken_Battery_sprite.png" id="1_7g3mt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(128.20512, 128.20522)
+
+[node name="Battery_C++" type="Battery" unique_id=1998725833]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957258609]
+position = Vector2(0, 3.8146973e-06)
+scale = Vector2(0.078, 0.078)
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1006294854]
+scale = Vector2(0.078, 0.078)
+texture = ExtResource("1_7g3mt")

@@ -1,0 +1,29 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Кэш Godot
+.godot/
+
+# Visual Studio
+.vs/
+
+# Скачанная библиотека godot-cpp
+cpp/godot-cpp/
+
+# Временные файлы сборки C++
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+.sconsign.dblite
+
+
+# Готовые сборки Steel Heart
+/SteelHeart.exe
+/SteelHeart.console.exe
+/SteelHeart.pck
+
+# Секретные данные экспорта Godot
+.export_creds.cfg

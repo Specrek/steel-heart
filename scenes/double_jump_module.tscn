@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ctbmhca4857ba"]
+
+[ext_resource type="Texture2D" uid="uid://o46ecbab6rue" path="res://art/modules/double_jump_module.png" id="2_lkmgd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kswup"]
+size = Vector2(14, 14)
+
+[node name="DoubleJumpModule" type="ModulePickup" unique_id=2128549739]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1595863234]
+shape = SubResource("RectangleShape2D_kswup")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1118734730]
+scale = Vector2(0.4375, 0.43749997)
+texture = ExtResource("2_lkmgd")

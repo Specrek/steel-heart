@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://btoma0eawkys5"]
+
+[ext_resource type="Texture2D" uid="uid://hbs80tcasq6b" path="res://art/enemy sprite/checkpoint_inactive.png" id="2_ywqth"]
+[ext_resource type="Texture2D" uid="uid://d4fu5avai0wch" path="res://art/enemy sprite/checkpoint_active.png" id="3_vsimk"]
+[ext_resource type="Texture2D" uid="uid://bx42tdkjgwf1j" path="res://art/backgrounds/Table_phone.png" id="4_yqsag"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsimk"]
+size = Vector2(32, 64)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c45tw"]
+texture = ExtResource("4_yqsag")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 2.0
+expand_margin_bottom = 5.0
+
+[node name="Checkpoint" type="Checkpoint" unique_id=558854295]
+inactive_texture = ExtResource("2_ywqth")
+active_texture = ExtResource("3_vsimk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=984441960]
+texture = ExtResource("2_ywqth")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1155723769]
+shape = SubResource("RectangleShape2D_vsimk")
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=285985921]
+position = Vector2(0, -15)
+
+[node name="HintPanel" type="PanelContainer" parent="." unique_id=1336839579]
+offset_left = -19.0
+offset_top = -80.0
+offset_right = 21.0
+offset_bottom = -40.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_c45tw")
+
+[node name="HintLabel" type="Label" parent="HintPanel" unique_id=522979692]
+layout_mode = 2
+text = "Чекпоинт (press E)"
