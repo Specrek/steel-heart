@@ -27,3 +27,6 @@ cpp/godot-cpp/
 
 # Секретные данные экспорта Godot
 .export_creds.cfg
+
+# Временные копии DLL Godot
+/bin/~*.dll
