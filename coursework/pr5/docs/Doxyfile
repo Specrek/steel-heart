@@ -1,0 +1,13 @@
+PROJECT_NAME           = "Steel Heart Battery Specification"
+OUTPUT_DIRECTORY       = docs_generated
+INPUT                  = include src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = YES
+QUIET                  = YES
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+SOURCE_BROWSER         = YES
