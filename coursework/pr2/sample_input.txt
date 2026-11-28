@@ -1,0 +1,3 @@
+Battery "core_01" 15.5 "floor_core" 1
+Battery "box core 02" 9 "box_core" 4
+Battery "core_10" 0.25 "floor_core" 10
