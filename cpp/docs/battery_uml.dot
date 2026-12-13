@@ -1,0 +1,21 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.15", nodesep="0.3", ranksep="0.55", fontname="DejaVu Sans"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#f4f6f9", color="#4a596d"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#4a596d"];
+  Area [label="Area2D (Godot)"];
+  B [label="{godot::Battery|- item_id: String\l- energy_amount: double\l- pickup_type: String\l- picked: bool\l|+ configure_from_description(text): bool\l+ _ready(): void\l+ _on_body_entered(body): void\l}"];
+  M [label="{SteelHeartGameManager|+ restore_energy(amount): void\l+ collected_items: Array\l}"];
+  P [label="{SteelHeartPlayer|+ play_core_pickup_animation(type): void\l}"];
+  Parse [label="{BatteryParser|+ Parse(text): BatteryParseResult\l}"];
+  Read [label="{TokenReader|+ Word / Quoted / Decimal / AtEnd\l}"];
+  Val [label="{BatteryValidator|+ Validate(data): string\l}"];
+  Res [label="{BatteryParseResult|+ value: optional\l+ error: string\l}"];
+  Def [label="{BatteryDefinition|+ item_id: string\l+ energy_amount: double\l+ pickup_type: string\l}"];
+  B -> Area [arrowhead=empty];
+  B -> M [style=dashed,label=" вызов через Node "];
+  B -> P [style=dashed,label=" анимация "];
+  B -> Parse [style=dashed,label=" Parse() "];
+  Parse -> Read [style=dashed]; Parse -> Val [style=dashed]; Parse -> Res [style=dashed];
+  Res -> Def [dir=both,arrowtail=diamond,arrowhead=none,label=" 0..1 "];
+  Val -> Def [style=dashed];
+}

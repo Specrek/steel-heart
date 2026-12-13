@@ -38,6 +38,8 @@ func run_checks() -> void:
         if not check(is_equal_approx(float(battery.get("energy_amount")), row[2]), "Wrong amount"): return
         if not check(battery.get("pickup_type") == row[3], "Wrong pickup type"): return
     if not check(battery.call("configure_from_description", 'Battery "integration_battery" 7.5 "box_core"'), "Restore test values failed"): return
+    if not check(not battery.call("configure_from_description", 'Battery "bad" -1 "floor_core"'), "Accepted invalid input"): return
+    if not check(battery.get("item_id") == "integration_battery", "Invalid input changed state"): return
     var player := TestPlayer.new()
     player.name = "Player"
     root.add_child(player)

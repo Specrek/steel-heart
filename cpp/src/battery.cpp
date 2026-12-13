@@ -8,27 +8,11 @@
 #include <godot_cpp/variant/string_name.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
-#include <iomanip>
-#include <sstream>
+#include "battery_definition.h"
+
 #include <string>
 
 using namespace godot;
-
-namespace {
-/// Читает три поля из текстового описания.
-/// @param text Входная строка.
-/// @param id Выходной идентификатор.
-/// @param energy Выходное значение энергии.
-/// @param pickup Выходной тип подбора.
-/// @return Успех чтения полей и ключевого слова.
-bool ReadBatteryFields(const String &text, std::string &id, double &energy,
-                       std::string &pickup) {
-  std::istringstream input(text.utf8().get_data());
-  std::string type;
-  return static_cast<bool>(input >> type >> std::quoted(id) >> energy >>
-                           std::quoted(pickup)) && type == "Battery";
-}
-}  // namespace
 
 void Battery::_bind_methods() {
   BindPickupMethods();
@@ -86,12 +70,16 @@ void Battery::set_description(const String &p_description) {
 String Battery::get_description() const { return description; }
 
 bool Battery::configure_from_description(const String &text) {
-  std::string id, pickup;
-  double energy = 0.0;
-  if (!ReadBatteryFields(text, id, energy, pickup)) return false;
-  set_item_id(String::utf8(id.c_str()));
-  set_energy_amount(energy);
-  set_pickup_type(String::utf8(pickup.c_str()));
+  const auto utf8 = text.utf8();
+  const auto result = steelheart::BatteryParser::Parse(
+      std::string(utf8.get_data(), utf8.length()));
+  if (!result.value) {
+    UtilityFunctions::push_warning(String::utf8(result.error.c_str()));
+    return false;
+  }
+  set_item_id(String::utf8(result.value->item_id.c_str()));
+  set_energy_amount(result.value->energy_amount);
+  set_pickup_type(String::utf8(result.value->pickup_type.c_str()));
   return true;
 }
 
