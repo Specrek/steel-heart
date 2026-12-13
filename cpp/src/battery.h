@@ -16,6 +16,29 @@ class Battery : public Area2D {
   String description;
   bool picked = false;
 
+  /// @return Глобальный менеджер игры или nullptr.
+  Node *GetGameManager();
+  /// @param manager Менеджер, хранящий собранные предметы.
+  /// @return true, если предмет уже был собран.
+  bool IsCollected(Node *manager) const;
+  /// @param body Тело, вошедшее в область.
+  /// @return true, если тело — игрок и батарея ещё доступна.
+  bool CanPickUp(Node *body) const;
+  /// Скрывает батарею и откладывает отключение мониторинга.
+  void DisablePickup();
+  /// @param manager Менеджер, сохраняющий идентификаторы предметов.
+  void RememberPickup(Node *manager) const;
+  /// @param manager Менеджер, восстанавливающий энергию.
+  void RestoreEnergy(Node *manager) const;
+  /// Регистрирует методы и геттеры основных свойств.
+  static void BindPickupMethods();
+  /// Регистрирует свойства идентификатора и типа подбора.
+  static void BindIdentityMethods();
+  /// Регистрирует методы текстового описания.
+  static void BindDescriptionMethods();
+  /// Регистрирует свойства в инспекторе Godot.
+  static void BindProperties();
+
  protected:
   /// Регистрирует методы и свойства для Godot.
   static void _bind_methods();
