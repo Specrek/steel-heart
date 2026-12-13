@@ -30,8 +30,8 @@ class TokenReader {
   bool Separator() {
     const auto next = input_.peek();
     if (next == std::char_traits<char>::eof()) return false;
-    return std::use_facet<std::ctype<char>>(input_.getloc()).is(
-        std::ctype_base::space, static_cast<char>(next));
+    return std::use_facet<std::ctype<char>>(input_.getloc())
+        .is(std::ctype_base::space, static_cast<char>(next));
   }
   /// @return true, если после пробелов не осталось токенов.
   bool AtEnd() {

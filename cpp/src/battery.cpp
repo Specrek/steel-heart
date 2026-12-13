@@ -7,10 +7,9 @@
 #include <godot_cpp/variant/node_path.hpp>
 #include <godot_cpp/variant/string_name.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
+#include <string>
 
 #include "battery_definition.h"
-
-#include <string>
 
 using namespace godot;
 
@@ -49,13 +48,13 @@ void Battery::BindDescriptionMethods() {
 void Battery::BindProperties() {
   ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "energy_amount"),
                "set_energy_amount", "get_energy_amount");
-  ADD_PROPERTY(PropertyInfo(Variant::STRING, "item_id"),
-               "set_item_id", "get_item_id");
+  ADD_PROPERTY(PropertyInfo(Variant::STRING, "item_id"), "set_item_id",
+               "get_item_id");
   ADD_PROPERTY(PropertyInfo(Variant::STRING, "pickup_type", PROPERTY_HINT_ENUM,
                             "floor_core,box_core"),
                "set_pickup_type", "get_pickup_type");
-  ADD_PROPERTY(PropertyInfo(Variant::STRING, "description"),
-               "set_description", "get_description");
+  ADD_PROPERTY(PropertyInfo(Variant::STRING, "description"), "set_description",
+               "get_description");
 }
 
 void Battery::set_energy_amount(double p_amount) { energy_amount = p_amount; }
