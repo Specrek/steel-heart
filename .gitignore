@@ -30,3 +30,7 @@ cpp/godot-cpp/
 
 # Временные копии DLL Godot
 /bin/~*.dll
+
+# Generated OPPO tools output
+/cpp/docs_generated/
+/cpp/build/

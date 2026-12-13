@@ -32,6 +32,9 @@ int main() {
       R"(Battery "b" 1 "wrong")", R"(Battery "b" 1)",
       R"(Battery "b" 1 "floor_core" extra)",
       R"(Battery "b" 1 "floor_core)",
+      R"(Battery "b"10 "floor_core")",
+      R"(Battery "b" 10"floor_core")",
+      std::string("Battery \"b") + '\0' + "suffix\" 10 \"floor_core\"",
   };
   int passed = 0;
   for (const auto &test : valid) {

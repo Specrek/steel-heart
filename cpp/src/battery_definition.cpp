@@ -26,6 +26,13 @@ class TokenReader {
   }
   /// @param value Выходное число.
   bool Decimal(double &value) { return static_cast<bool>(input_ >> value); }
+  /// @return true, если между полями есть хотя бы один пробельный символ.
+  bool Separator() {
+    const auto next = input_.peek();
+    if (next == std::char_traits<char>::eof()) return false;
+    return std::use_facet<std::ctype<char>>(input_.getloc()).is(
+        std::ctype_base::space, static_cast<char>(next));
+  }
   /// @return true, если после пробелов не осталось токенов.
   bool AtEnd() {
     input_ >> std::ws;
@@ -48,7 +55,9 @@ std::string ReadFields(TokenReader &reader, BatteryDefinition &data) {
   std::string type;
   if (!reader.Word(type) || type != "Battery") return "Expected Battery";
   if (!reader.Quoted(data.item_id)) return "Invalid quoted item_id";
+  if (!reader.Separator()) return "Missing separator after item_id";
   if (!reader.Decimal(data.energy_amount)) return "Invalid energy_amount";
+  if (!reader.Separator()) return "Missing separator after energy_amount";
   if (!reader.Quoted(data.pickup_type)) return "Invalid quoted pickup_type";
   if (!reader.AtEnd()) return "Unexpected extra values";
   return {};
@@ -65,6 +74,7 @@ std::string BatteryValidator::Validate(const BatteryDefinition &data) {
 }
 
 BatteryParseResult BatteryParser::Parse(const std::string &text) {
+  if (text.find('\0') != std::string::npos) return Fail("Embedded NUL");
   TokenReader reader(text);
   BatteryDefinition data;
   auto error = ReadFields(reader, data);
