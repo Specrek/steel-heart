@@ -264,6 +264,7 @@ position = Vector2(1735, -335)
 
 [node name="Battery_C++" parent="Objects/Pickups" unique_id=380375455 instance=ExtResource("23_wljb1")]
 item_id = "battery 1"
+description = "Battery \"battery 1\" 10 \"floor_core\""
 position = Vector2(652, -857)
 
 [node name="Modules" type="Node2D" parent="Objects" unique_id=983852076]

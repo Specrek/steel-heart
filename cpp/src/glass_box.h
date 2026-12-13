@@ -9,6 +9,7 @@
 
 namespace godot {
 
+    /// Ящик с батареей: взаимодействие с игроком и активация подбора.
     class GlassBox : public Area2D {
         GDCLASS(GlassBox, Area2D);
 
@@ -25,21 +26,37 @@ namespace godot {
         CanvasItem* hint_background = nullptr;
         CanvasItem* hint_label = nullptr;
 
+        /// Показывает или обновляет подсказку взаимодействия.
+        /// @param value Новое значение или состояние.
         void show_hint(bool value);
 
+        /// Обрабатывает вход тела в область.
+        /// @param body Тело, вызвавшее событие.
         void _on_body_entered(Node* body);
+        /// Обрабатывает выход тела из области.
+        /// @param body Тело, вызвавшее событие.
         void _on_body_exited(Node* body);
 
     protected:
+        /// Регистрирует методы и свойства в Godot.
+        /// @return Запрошенное значение.
         static void _bind_methods();
 
     public:
+        /// Инициализирует узел при входе в дерево сцены.
         void _ready() override;
+        /// Обрабатывает очередной кадр.
+        /// @param delta Время с предыдущего кадра, в секундах.
         void _process(double delta) override;
 
+        /// Устанавливает идентификатор предмета.
+        /// @param value идентификатор предмета.
         void set_item_id(const String& value);
+        /// Возвращает идентификатор предмета.
+        /// @return идентификатор предмета.
         String get_item_id() const;
 
+        /// Открывает ящик и активирует находящуюся в нём батарею.
         void open_box();
     };
 
