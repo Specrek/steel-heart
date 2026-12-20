@@ -32,6 +32,8 @@ private:
     Array checkpoint_collected_items;
 
     double master_volume = 100.0;
+    double music_volume = 100.0;
+    double sfx_volume = 100.0;
     int resolution_index = 0;
     bool fullscreen_enabled = false;
     bool vsync_enabled = true;
@@ -147,6 +149,10 @@ public:
     /// Возвращает общая громкость.
     /// @return общая громкость.
     double get_master_volume() const;
+    void set_music_volume(double value);
+    double get_music_volume() const;
+    void set_sfx_volume(double value);
+    double get_sfx_volume() const;
     /// Устанавливает индекс разрешения.
     /// @param value индекс разрешения.
     void set_resolution_index(int value);

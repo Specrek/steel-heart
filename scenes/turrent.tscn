@@ -154,3 +154,4 @@ position = Vector2(-37, -29)
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=972471902]
 stream = ExtResource("6_dns6i")
+bus = &"SFX"

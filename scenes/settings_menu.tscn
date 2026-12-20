@@ -35,10 +35,28 @@ layout_mode = 2
 
 [node name="AudioLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=706982506]
 layout_mode = 2
-text = "Volume"
+text = "Master Volume"
 horizontal_alignment = 1
 
 [node name="VolumeSlider" type="HSlider" parent="CenterContainer/VBoxContainer" unique_id=623805516]
+layout_mode = 2
+value = 100.0
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+value = 100.0
+
+[node name="SFXLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Sound Effects Volume"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
 value = 100.0
 
@@ -73,9 +91,6 @@ text = "Reset"
 layout_mode = 2
 text = "Back"
 
-[connection signal="value_changed" from="CenterContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
-[connection signal="item_selected" from="CenterContainer/VBoxContainer/ResolutionOption" to="." method="_on_resolution_option_item_selected"]
-[connection signal="toggled" from="CenterContainer/VBoxContainer/FullscreenToggle" to="." method="_on_fullscreen_toggle_toggled"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonsRow/ApplyButton" to="." method="_on_apply_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonsRow/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/ButtonsRow/BackButton" to="." method="_on_back_button_pressed"]

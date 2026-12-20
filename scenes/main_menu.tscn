@@ -48,6 +48,7 @@ text = "Quit"
 
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=289314699]
 stream = ExtResource("2_ekxnf")
+bus = &"Music"
 volume_db = -38.714
 autoplay = true
 
