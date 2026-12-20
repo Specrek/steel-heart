@@ -336,6 +336,7 @@ position = Vector2(896, -3488)
 
 [node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=368824955]
 stream = ExtResource("31_qouja")
+bus = &"Music"
 volume_db = -41.561
 autoplay = true
 

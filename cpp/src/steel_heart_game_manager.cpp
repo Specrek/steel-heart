@@ -38,6 +38,8 @@ void SteelHeartGameManager::_bind_methods() {
     REGISTER_PROPERTY(checkpoint_has_gun, Variant::BOOL);
     REGISTER_PROPERTY(checkpoint_collected_items, Variant::ARRAY);
     REGISTER_PROPERTY(master_volume, Variant::FLOAT);
+    REGISTER_PROPERTY(music_volume, Variant::FLOAT);
+    REGISTER_PROPERTY(sfx_volume, Variant::FLOAT);
     REGISTER_PROPERTY(resolution_index, Variant::INT);
     REGISTER_PROPERTY(fullscreen_enabled, Variant::BOOL);
     REGISTER_PROPERTY(vsync_enabled, Variant::BOOL);
@@ -97,6 +99,8 @@ DEFINE_PROPERTY(bool, checkpoint_has_double_jump)
 DEFINE_PROPERTY(bool, checkpoint_has_flight)
 DEFINE_PROPERTY(bool, checkpoint_has_gun)
 DEFINE_PROPERTY(double, master_volume)
+DEFINE_PROPERTY(double, music_volume)
+DEFINE_PROPERTY(double, sfx_volume)
 DEFINE_PROPERTY(int, resolution_index)
 DEFINE_PROPERTY(bool, fullscreen_enabled)
 DEFINE_PROPERTY(bool, vsync_enabled)
@@ -236,6 +240,8 @@ void SteelHeartGameManager::unlock_gun() {
 
 void SteelHeartGameManager::reset_settings_to_default() {
     master_volume = 100.0;
+    music_volume = 100.0;
+    sfx_volume = 100.0;
     resolution_index = 0;
     fullscreen_enabled = false;
     vsync_enabled = true;
@@ -245,6 +251,8 @@ void SteelHeartGameManager::save_settings() {
     Ref<ConfigFile> config;
     config.instantiate();
     config->set_value("audio", "master_volume", master_volume);
+    config->set_value("audio", "music_volume", music_volume);
+    config->set_value("audio", "sfx_volume", sfx_volume);
     config->set_value("video", "resolution_index", resolution_index);
     config->set_value("video", "fullscreen_enabled", fullscreen_enabled);
     config->set_value("video", "vsync_enabled", vsync_enabled);
@@ -268,6 +276,8 @@ void SteelHeartGameManager::load_settings() {
     }
 
     master_volume = double(config->get_value("audio", "master_volume", 100.0));
+    music_volume = double(config->get_value("audio", "music_volume", 100.0));
+    sfx_volume = double(config->get_value("audio", "sfx_volume", 100.0));
     resolution_index = int(config->get_value("video", "resolution_index", 0));
     fullscreen_enabled = bool(config->get_value("video", "fullscreen_enabled", false));
     vsync_enabled = bool(config->get_value("video", "vsync_enabled", true));
@@ -278,13 +288,31 @@ void SteelHeartGameManager::load_settings() {
 
 void SteelHeartGameManager::apply_audio_settings() {
     AudioServer *audio = AudioServer::get_singleton();
+
     if (audio == nullptr) {
         return;
     }
-    const float volume_db = master_volume <= 0.0
-        ? -80.0f
-        : static_cast<float>(20.0 * std::log10(master_volume / 100.0));
-    audio->set_bus_volume_db(0, volume_db);
+
+    auto apply_volume = [audio](const StringName &bus, double volume) {
+        int index = audio->get_bus_index(bus);
+
+        if (index < 0) {
+            return;
+        }
+
+        volume = std::clamp(volume, 0.0, 100.0);
+
+        float volume_db = volume <= 0.0
+            ? -80.0f
+            : static_cast<float>(20.0 * std::log10(volume / 100.0));
+
+        audio->set_bus_volume_db(index, volume_db);
+        audio->set_bus_mute(index, volume <= 0.0);
+    };
+
+    apply_volume("Master", master_volume);
+    apply_volume("Music", music_volume);
+    apply_volume("SFX", sfx_volume);
 }
 
 void SteelHeartGameManager::apply_video_settings() {

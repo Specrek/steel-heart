@@ -40,11 +40,14 @@ position = Vector2(22, 13)
 
 [node name="ShootSound" type="AudioStreamPlayer" parent="." unique_id=1863400100]
 stream = ExtResource("3_qlg0r")
+bus = &"SFX"
 
 [node name="WalkSound" type="AudioStreamPlayer" parent="." unique_id=415090187]
 stream = SubResource("AudioStreamWAV_dqkch")
 volume_db = -31.328
+bus = &"SFX"
 
 [node name="FallSound" type="AudioStreamPlayer" parent="." unique_id=786761077]
 stream = ExtResource("5_fjrip")
 volume_db = -34.554
+bus = &"SFX"

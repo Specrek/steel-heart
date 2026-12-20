@@ -3,6 +3,8 @@ extends Control
 var opened_from_pause = false
 
 @onready var volume_slider = $CenterContainer/VBoxContainer/VolumeSlider
+@onready var music_slider = $CenterContainer/VBoxContainer/MusicSlider
+@onready var sfx_slider = $CenterContainer/VBoxContainer/SFXSlider
 @onready var resolution_option = $CenterContainer/VBoxContainer/ResolutionOption
 @onready var fullscreen_toggle = $CenterContainer/VBoxContainer/FullscreenToggle
 @onready var vsync_toggle = $CenterContainer/VBoxContainer/VSyncToggle
@@ -19,12 +21,16 @@ func _ready():
 
 func load_current_settings():
 	volume_slider.value = GameManager.master_volume
+	music_slider.value = GameManager.music_volume
+	sfx_slider.value = GameManager.sfx_volume
 	resolution_option.select(GameManager.resolution_index)
 	fullscreen_toggle.button_pressed = GameManager.fullscreen_enabled
 	vsync_toggle.button_pressed = GameManager.vsync_enabled
 
 func _on_apply_button_pressed():
 	GameManager.master_volume = volume_slider.value
+	GameManager.music_volume = music_slider.value
+	GameManager.sfx_volume = sfx_slider.value
 	GameManager.resolution_index = resolution_option.selected
 	GameManager.fullscreen_enabled = fullscreen_toggle.button_pressed
 	GameManager.vsync_enabled = vsync_toggle.button_pressed
