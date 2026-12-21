@@ -60,6 +60,7 @@ void Turret::_bind_methods() {
         &Turret::get_detection_distance
     );
 
+    ClassDB::bind_method(D_METHOD("can_see_player"), &Turret::can_see_player);
     ClassDB::bind_method(D_METHOD("die"), &Turret::die);
     ClassDB::bind_method(D_METHOD("shoot"), &Turret::shoot);
     ClassDB::bind_method(
