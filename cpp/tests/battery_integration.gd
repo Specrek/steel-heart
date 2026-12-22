@@ -15,6 +15,12 @@ func check(condition: bool, message: String) -> bool:
     return condition
 
 func run_checks() -> void:
+    if "--cpp-tests" in OS.get_cmdline_user_args():
+        var runner = ClassDB.instantiate("TestNode")
+        var result = runner.call("run_unit_tests")
+        runner.free()
+        quit(int(result))
+        return
     var manager := root.get_node_or_null("GameManager")
     if not check(manager != null, "Missing real GameManager"): return
     var scene := load("res://scenes/battery_c++.tscn") as PackedScene

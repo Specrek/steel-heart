@@ -4,6 +4,10 @@ env = SConscript("godot-cpp/SConstruct", {"api_version": "4.7"})
 
 env.Append(CPPPATH=["src/"])
 
+if ARGUMENTS.get("unit_tests", "no") == "yes":
+    env.Append(CPPPATH=["tests/"])
+    env.Append(CPPDEFINES=["STEEL_HEART_UNIT_TESTS"])
+
 sources = Glob("src/*.cpp")
 
 library = env.SharedLibrary(
