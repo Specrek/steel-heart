@@ -4,23 +4,18 @@
 
 namespace godot {
 
-	/// Вспомогательный узел для проверки подключения GDExtension.
-	class TestNode : public Node {
-		GDCLASS(TestNode, Node);
+class TestNode : public Node {
+    GDCLASS(TestNode, Node);
 
-	protected:
-		/// Регистрирует методы и свойства в Godot.
-		/// @return Запрошенное значение.
-		static void _bind_methods();
+protected:
+    static void _bind_methods();
 
-	public:
-		/// Создаёт или освобождает экземпляр узла.
-		TestNode();
-		/// Создаёт или освобождает экземпляр узла.
-		~TestNode();
+public:
+    TestNode();
+    ~TestNode();
 
-		/// Инициализирует узел при входе в дерево сцены.
-		void _ready() override;
-	};
+    void _ready() override;
+    int run_unit_tests();
+};
 
 }
