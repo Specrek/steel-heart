@@ -87,10 +87,10 @@ private:
     void play_animation_if_changed(const StringName &name);
     /// Запускает звук.
     /// @param sound Узел звукового проигрывателя.
-    void play_sound(Node *sound);
+    static void play_sound(Node *sound);
     /// Останавливает звук.
     /// @param sound Узел звукового проигрывателя.
-    void stop_sound(Node *sound);
+    static void stop_sound(Node *sound);
     /// Обновляет звук ходьбы.
     /// @param direction Направление движения.
     void update_walk_sound(double direction);

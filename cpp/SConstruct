@@ -8,6 +8,15 @@ if ARGUMENTS.get("unit_tests", "no") == "yes":
     env.Append(CPPPATH=["tests/"])
     env.Append(CPPDEFINES=["STEEL_HEART_UNIT_TESTS"])
 
+if ARGUMENTS.get("asan", "no") == "yes":
+    env.Append(CCFLAGS=["/fsanitize=address", "/Zi", "/FS"])
+    env.Append(CPPDEFINES=["ASAN_ENABLED"])
+    env.Append(LINKFLAGS=["/INCREMENTAL:NO", "/DEBUG"])
+
+if ARGUMENTS.get("profile", "no") == "yes":
+    env.Append(CCFLAGS=["/Zi", "/FS", "/O2"])
+    env.Append(LINKFLAGS=["/DEBUG", "/INCREMENTAL:NO"])
+
 sources = Glob("src/*.cpp")
 
 library = env.SharedLibrary(
